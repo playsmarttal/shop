@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { useShopCart } from "@/components/shop/cart-context";
-import { formatIls } from "@/components/shop/use-shop-catalog";
+import { useShopCart } from "@/components/cart-context";
+import { formatIls } from "@/components/use-shop-catalog";
 import { shippingFee, type ShopDelivery } from "@/lib/shop-pricing";
 
 const DELIVERY: Array<{ id: ShopDelivery; label: string }> = [

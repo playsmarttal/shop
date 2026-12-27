@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ProductCard } from "@/components/shop/product-card";
-import { useShopCatalog } from "@/components/shop/use-shop-catalog";
-import { SHOP_CATEGORIES } from "@/db/storefront-catalog";
+import { ProductCard } from "@/components/product-card";
+import { useShopCatalog } from "@/components/use-shop-catalog";
+import { SHOP_CATEGORIES } from "@/lib/categories";
 
 const AGES = ["0+", "1+", "3+", "5+", "8+"];
 

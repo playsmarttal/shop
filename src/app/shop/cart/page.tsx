@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useShopCart } from "@/components/shop/cart-context";
-import { formatIls } from "@/components/shop/use-shop-catalog";
+import { useShopCart } from "@/components/cart-context";
+import { formatIls } from "@/components/use-shop-catalog";
 
 export default function ShopCartPage() {
   const { lines, setQty, ready } = useShopCart();

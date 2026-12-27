@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Assistant } from "next/font/google";
-import { ShopCartProvider } from "@/components/shop/cart-context";
-import { ShopChrome } from "@/components/shop/shop-chrome";
+import { ShopCartProvider } from "@/components/cart-context";
+import { ShopChrome } from "@/components/shop-chrome";
 import "./shop.css";
 
 const assistant = Assistant({
