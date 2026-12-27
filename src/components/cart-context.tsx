@@ -4,7 +4,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -64,11 +66,10 @@ function subscribe(listener: () => void) {
 
 export function ShopCartProvider({ children }: { children: ReactNode }) {
   const raw = useSyncExternalStore(subscribe, readRaw, () => "[]");
-  const ready = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setReady(true);
+  }, []);
   const lines = useMemo(() => parseLines(raw), [raw]);
 
   const add = useCallback((line: Omit<ShopCartLine, "quantity">, quantity = 1) => {
