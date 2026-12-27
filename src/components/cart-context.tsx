@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -55,22 +54,21 @@ function writeLines(lines: ShopCartLine[]) {
   emit();
 }
 
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", listener);
-  };
-}
-
 export function ShopCartProvider({ children }: { children: ReactNode }) {
-  const raw = useSyncExternalStore(subscribe, readRaw, () => "[]");
+  const [lines, setLines] = useState<ShopCartLine[]>([]);
   const [ready, setReady] = useState(false);
+
   useEffect(() => {
+    const sync = () => setLines(parseLines(readRaw()));
+    listeners.add(sync);
+    window.addEventListener("storage", sync);
+    sync();
     setReady(true);
+    return () => {
+      listeners.delete(sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
-  const lines = useMemo(() => parseLines(raw), [raw]);
 
   const add = useCallback((line: Omit<ShopCartLine, "quantity">, quantity = 1) => {
     const current = parseLines(readRaw());
