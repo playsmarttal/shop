@@ -7,7 +7,7 @@ import { SHOP_CATEGORIES } from "@/lib/categories";
 import { useShopCart } from "./cart-context";
 
 export function ShopChrome({ children }: { children: ReactNode }) {
-  const { count } = useShopCart();
+  const { count, ready } = useShopCart();
   const router = useRouter();
   const [query, setQuery] = useState("");
 
@@ -40,7 +40,7 @@ export function ShopChrome({ children }: { children: ReactNode }) {
           <div className="shop-tools">
             <span>08-9359935</span>
             <Link href="/shop/cart" className="shop-cart-link">
-              סל קניות ({count})
+              סל קניות ({ready ? count : 0})
             </Link>
           </div>
         </div>

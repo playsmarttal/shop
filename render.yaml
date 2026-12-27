@@ -16,5 +16,7 @@ services:
         value: "1"
       - key: WAREHOUSE_URL
         sync: false
+      - key: NEXT_PUBLIC_WAREHOUSE_URL
+        sync: false
       - key: SERVICE_TOKEN
         sync: false

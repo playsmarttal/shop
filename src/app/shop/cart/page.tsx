@@ -17,7 +17,7 @@ export default function ShopCartPage() {
         <h1>סל קניות</h1>
         {!ready && <p>טוען סל…</p>}
         {ready && lines.length === 0 && <p>הסל ריק. <Link href="/shop/all">לכל המוצרים</Link></p>}
-        {lines.map((line) => (
+        {ready && lines.map((line) => (
           <div
             key={line.productId}
             style={{ display: "flex", justifyContent: "space-between", gap: "1rem", padding: "0.7rem 0", borderBottom: "1px solid #e2eae8" }}
@@ -38,7 +38,7 @@ export default function ShopCartPage() {
             <div>{formatIls(Number(line.consumerPrice) * line.quantity)}</div>
           </div>
         ))}
-        {lines.length > 0 && (
+        {ready && lines.length > 0 && (
           <>
             <p className="shop-price" style={{ marginTop: "1rem" }}>
               סה״כ ביניים {formatIls(subtotal)}
