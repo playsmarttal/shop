@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useShopCart } from "@/components/shop/cart-context";
-import { CATEGORY_ART, formatIls, useShopCatalog } from "@/components/shop/use-shop-catalog";
-import { SHOP_CATEGORIES } from "@/db/storefront-catalog";
+import { useShopCart } from "@/components/cart-context";
+import { CATEGORY_ART, formatIls, useShopCatalog } from "@/components/use-shop-catalog";
+import { SHOP_CATEGORIES } from "@/lib/categories";
 
 export function ShopProductClient({ sku }: { sku: string }) {
   const { products, ready, error } = useShopCatalog();

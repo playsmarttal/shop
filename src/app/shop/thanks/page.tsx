@@ -16,7 +16,9 @@ function Thanks() {
         <p>
           <Link href="/shop">חזרה לחנות</Link>
           {" · "}
-          <Link href="/desk">שולחן ההזמנות במחסן</Link>
+          <a href={`${process.env.NEXT_PUBLIC_WAREHOUSE_URL ?? "http://127.0.0.1:3000"}/desk`}>
+            שולחן ההזמנות במחסן
+          </a>
         </p>
       </div>
     </main>

@@ -1,11 +1,9 @@
-import { connection, NextResponse } from "next/server";
-import { listShopCatalog } from "@/domain/shop";
+import { NextResponse } from "next/server";
+import { fetchCatalog } from "@/lib/warehouse";
 
 export async function GET() {
-  await connection();
   try {
-    const products = await listShopCatalog();
-    return NextResponse.json({ products });
+    return NextResponse.json({ products: await fetchCatalog() });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     return NextResponse.json({ error: message }, { status: 500 });

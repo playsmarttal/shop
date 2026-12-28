@@ -2,9 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
-import { ProductCard } from "@/components/shop/product-card";
-import { useShopCatalog } from "@/components/shop/use-shop-catalog";
-import { SHOP_CATEGORIES } from "@/db/storefront-catalog";
+import { ProductCard } from "@/components/product-card";
+import { useShopCatalog } from "@/components/use-shop-catalog";
+import { SHOP_CATEGORIES } from "@/lib/categories";
 
 function AllProducts() {
   const params = useSearchParams();
