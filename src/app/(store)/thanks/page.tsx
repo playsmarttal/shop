@@ -14,7 +14,7 @@ function Thanks() {
         <p>התשלום היה מדומה. ההזמנה נכנסה למחסן בערוץ האתר.</p>
         {order && <p>מספר הזמנה: {order}</p>}
         <p>
-          <Link href="/shop">חזרה לחנות</Link>
+          <Link href="/">חזרה לחנות</Link>
           {" · "}
           <a href={`${process.env.NEXT_PUBLIC_WAREHOUSE_URL ?? "http://127.0.0.1:3000"}/desk`}>
             שולחן ההזמנות במחסן

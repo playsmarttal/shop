@@ -38,7 +38,7 @@ export function ShopProductClient({ sku }: { sku: string }) {
         </div>
         <div className="shop-panel">
           <p className="shop-meta">
-            <Link href="/shop/all">כל המוצרים</Link>
+            <Link href="/all">כל המוצרים</Link>
             {category ? ` · ${category.label}` : ""}
           </p>
           <h1>{product.description}</h1>

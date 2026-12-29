@@ -18,7 +18,7 @@ export function ShopChrome({ children }: { children: ReactNode }) {
       </div>
       <header className="shop-top">
         <div className="shop-top-inner">
-          <Link href="/shop" className="shop-logo">
+          <Link href="/" className="shop-logo">
             <strong>PlaySmart</strong>
             <span>מוצרים ומשחקים חינוכיים</span>
           </Link>
@@ -26,7 +26,7 @@ export function ShopChrome({ children }: { children: ReactNode }) {
             className="shop-search"
             onSubmit={(event) => {
               event.preventDefault();
-              router.push(`/shop/all?q=${encodeURIComponent(query.trim())}`);
+              router.push(`/all?q=${encodeURIComponent(query.trim())}`);
             }}
           >
             <input
@@ -39,7 +39,7 @@ export function ShopChrome({ children }: { children: ReactNode }) {
           </form>
           <div className="shop-tools">
             <span>08-9359935</span>
-            <Link href="/shop/cart" className="shop-cart-link">
+            <Link href="/cart" className="shop-cart-link">
               סל קניות ({ready ? count : 0})
             </Link>
           </div>
@@ -47,13 +47,13 @@ export function ShopChrome({ children }: { children: ReactNode }) {
       </header>
       <nav className="shop-nav">
         <div className="shop-wrap shop-nav-inner">
-          <Link href="/shop/all">כל המוצרים</Link>
+          <Link href="/all">כל המוצרים</Link>
           {SHOP_CATEGORIES.map((category) => (
-            <Link key={category.id} href={`/shop/all?cat=${category.id}`}>
+            <Link key={category.id} href={`/all?cat=${category.id}`}>
               {category.label}
             </Link>
           ))}
-          <Link href="/shop/all?age=3%2B">חיפוש לפי גיל</Link>
+          <Link href="/all?age=3%2B">חיפוש לפי גיל</Link>
         </div>
       </nav>
       {children}

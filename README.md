@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-The shop is at http://localhost:3001/shop.
+The shop is at http://localhost:3001. Old `/shop/...` links redirect there.
 
 ## Checks
 
