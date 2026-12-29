@@ -1,7 +1,9 @@
 import { deliveryToWarehouse, shippingFee, type ShopDelivery } from "@/lib/shop-pricing";
-import { createOrder, fetchCatalog } from "@/lib/warehouse";
+import { orderNumber } from "@/lib/checkout-guard";
+import { createOrder, fetchCatalog, findOrder } from "@/lib/warehouse";
 
 export async function checkoutShopOrder(input: {
+  checkoutId: string;
   recipientName: string;
   recipientPhone: string;
   recipientEmail?: string | null;
@@ -13,6 +15,11 @@ export async function checkoutShopOrder(input: {
   lines: Array<{ productId: string; quantity: number }>;
 }) {
   if (!input.lines.length) throw new Error("הסל ריק");
+  const externalId = orderNumber(input.checkoutId);
+  // Asked first: the saved order may hold the last units, and then the stock check below would refuse the retry.
+  const saved = await findOrder(externalId);
+  if (saved) return { order: saved, duplicate: true };
+
   const catalog = await fetchCatalog();
   const byId = new Map(catalog.map((item) => [item.id, item]));
 
@@ -37,6 +44,7 @@ export async function checkoutShopOrder(input: {
   ].filter(Boolean);
 
   const result = await createOrder({
+    externalId,
     channelName: "website",
     type: mapped.type,
     priceTier: "consumer",
@@ -56,8 +64,7 @@ export async function checkoutShopOrder(input: {
   });
 
   return {
-    order: result.order,
-    allocation: result.allocation,
+    order: { id: result.order.id, externalId: result.order.externalId },
     duplicate: result.duplicate ?? false,
     subtotal,
     shipping: fee,

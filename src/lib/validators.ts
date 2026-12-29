@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const shopCheckoutSchema = z.object({
+  checkoutId: z.string().uuid(),
   recipientName: z.string().trim().min(1).max(120),
   recipientPhone: z.string().trim().min(7).max(32),
   recipientEmail: z.string().trim().email().max(120).optional().nullable(),

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useShopCart } from "@/components/cart-context";
 import { formatIls } from "@/components/use-shop-catalog";
+import { checkoutIdFor, finishCheckout } from "@/lib/checkout-id";
 import { shippingFee, type ShopDelivery } from "@/lib/shop-pricing";
 
 const DELIVERY: Array<{ id: ShopDelivery; label: string }> = [
@@ -29,24 +30,26 @@ export default function ShopCheckoutPage() {
     setBusy(true);
     setError(null);
     try {
+      const order = {
+        recipientName: String(form.get("name") ?? ""),
+        recipientPhone: String(form.get("phone") ?? ""),
+        recipientEmail: String(form.get("email") ?? "") || null,
+        shipStreet: String(form.get("street") ?? ""),
+        shipHouseNumber: String(form.get("house") ?? ""),
+        shipCity: String(form.get("city") ?? ""),
+        delivery,
+        notes: String(form.get("notes") ?? "") || null,
+        demoPayment: true,
+        lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity })),
+      };
       const res = await fetch("/api/shop/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          recipientName: String(form.get("name") ?? ""),
-          recipientPhone: String(form.get("phone") ?? ""),
-          recipientEmail: String(form.get("email") ?? "") || null,
-          shipStreet: String(form.get("street") ?? ""),
-          shipHouseNumber: String(form.get("house") ?? ""),
-          shipCity: String(form.get("city") ?? ""),
-          delivery,
-          notes: String(form.get("notes") ?? "") || null,
-          demoPayment: true,
-          lines: lines.map((line) => ({ productId: line.productId, quantity: line.quantity })),
-        }),
+        body: JSON.stringify({ ...order, checkoutId: checkoutIdFor(order) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "ההזמנה נכשלה");
+      finishCheckout();
       clear();
       router.push(`/thanks?order=${encodeURIComponent(data.order.externalId)}`);
     } catch (err) {
