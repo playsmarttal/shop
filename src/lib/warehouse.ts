@@ -31,7 +31,7 @@ export async function findOrder(externalId: string): Promise<{ id: string; exter
   return found ? { id: found.id, externalId: found.externalId } : null;
 }
 
-export async function createOrder(body: WarehouseOrderRequest & { externalId: string }) {
+export async function createOrder(body: WarehouseOrderRequest & { externalId: string; recipientEmail?: string | null }) {
   return warehouseJson<{ order: { id: string; externalId: string }; allocation: unknown; duplicate?: boolean }>(
     "/api/warehouse/orders",
     { method: "POST", body: JSON.stringify(body) },

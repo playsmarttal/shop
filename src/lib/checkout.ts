@@ -38,7 +38,6 @@ export async function checkoutShopOrder(input: {
   const mapped = deliveryToWarehouse(input.delivery);
   const noteParts = [
     "הזמנת חנות הדגמה · תשלום מדומה · אין חיוב",
-    input.recipientEmail ? `אימייל ${input.recipientEmail}` : null,
     `משלוח ${fee.toFixed(2)} ₪`,
     input.notes?.trim() || null,
   ].filter(Boolean);
@@ -52,6 +51,7 @@ export async function checkoutShopOrder(input: {
     deliveryMethod: mapped.deliveryMethod,
     recipientName: input.recipientName,
     recipientPhone: input.recipientPhone,
+    recipientEmail: input.recipientEmail,
     shipStreet: input.shipStreet,
     shipHouseNumber: input.shipHouseNumber,
     shipCity: input.shipCity,
