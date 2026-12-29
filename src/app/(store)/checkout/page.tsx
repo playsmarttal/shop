@@ -48,7 +48,7 @@ export default function ShopCheckoutPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "ההזמנה נכשלה");
       clear();
-      router.push(`/shop/thanks?order=${encodeURIComponent(data.order.externalId)}`);
+      router.push(`/thanks?order=${encodeURIComponent(data.order.externalId)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "ההזמנה נכשלה");
     } finally {

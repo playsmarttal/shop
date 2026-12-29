@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: ShopCatalogItem }) {
 
   return (
     <article className="shop-card">
-      <Link href={`/shop/p/${product.sku}`}>
+      <Link href={`/p/${product.sku}`}>
         <div className="shop-art" aria-hidden>
           {CATEGORY_ART[product.category] ?? "🎁"}
         </div>

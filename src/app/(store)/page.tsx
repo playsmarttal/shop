@@ -29,7 +29,7 @@ export default function ShopHomePage() {
           <h2>לפי תחומי עניין</h2>
           <div className="shop-cats">
             {SHOP_CATEGORIES.map((category) => (
-              <Link key={category.id} className="shop-chip" href={`/shop/all?cat=${category.id}`}>
+              <Link key={category.id} className="shop-chip" href={`/all?cat=${category.id}`}>
                 {category.label}
               </Link>
             ))}
@@ -42,7 +42,7 @@ export default function ShopHomePage() {
           <h2>לפי גילאים</h2>
           <div className="shop-ages">
             {AGES.map((age) => (
-              <Link key={age} className="shop-chip" href={`/shop/all?age=${encodeURIComponent(age)}`}>
+              <Link key={age} className="shop-chip" href={`/all?age=${encodeURIComponent(age)}`}>
                 גילאי {age}
               </Link>
             ))}
@@ -72,7 +72,7 @@ export default function ShopHomePage() {
             ))}
           </div>
           <p style={{ marginTop: "1rem" }}>
-            <Link href="/shop/all">לכל המוצרים</Link>
+            <Link href="/all">לכל המוצרים</Link>
           </p>
         </div>
       </section>
